@@ -5,7 +5,7 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 from playwright.async_api import async_playwright
 
-BOT_TOKEN = os.getenv("8891459373:AAGLrJo0-s4UVFUpgDKopB1KStOFIpHh-w8")  # токен берём из переменных окружения
+BOT_TOKEN = os.getenv("BOT_TOKEN")  # токен берём из переменных окружения
 
 async def get_xau_screenshot() -> bytes:
     async with async_playwright() as p:
