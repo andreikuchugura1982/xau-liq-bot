@@ -25,17 +25,17 @@ async def xau_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     try:
         # Параметры скриншота
-        params = {
-            "access_key": SCREENSHOTONE_KEY,
-            "url": "https://liqwall.com/ru/liquidation-map/xau",
-            "viewport_width": 1400,
-            "viewport_height": 900,
-            "format": "jpg",
-            "block_cookie_banners": "true",
-            "block_chats": "true",
-            "delay": 3,                    # ждём 3 секунды после загрузки
-            "full_page": "false"
-        }
+params = {
+    "access_key": SCREENSHOTONE_KEY,
+    "url": "https://liqwall.com/ru/liquidation-map/xau",
+    "viewport_width": 1400,
+    "viewport_height": 1200,
+    "format": "jpg",
+    "block_cookie_banners": "true",
+    "block_chats": "true",
+    "delay": 5,                 # ждём дольше
+    "full_page": "true",        # делаем полный скриншот страницы
+}
         
         response = requests.get("https://api.screenshotone.com/take", params=params, timeout=40)
         response.raise_for_status()
