@@ -47,9 +47,9 @@ async def xau_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         # Примерные координаты блока со столбиками
         # (эти значения можно потом подкрутить)
         left = 40
-        top = int(height * 0.38)      # примерно с 38% высоты страницы
+        top = int(height * 0.28)      # примерно с 38% высоты страницы
         right = width - 40
-        bottom = int(height * 0.62)   # до 62% высоты
+        bottom = int(height * 0.55)   # до 62% высоты
         
         # Вырезаем нужную область
         cropped = img.crop((left, top, right, bottom))
