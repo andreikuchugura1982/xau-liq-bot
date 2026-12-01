@@ -5,7 +5,7 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-SCREENSHOTONE_KEY = os.getenv("SCREENSHOTONE_KEY")  # ключ от ScreenshotOne
+SCREENSHOTONE_KEY = os.getenv("SCREENSHOTONE_KEY")
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
@@ -21,23 +21,22 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 async def xau_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    msg = await update.message.reply_text("Делаю качественный скриншот... Подожди 8–15 секунд")
+    msg = await update.message.reply_text("Делаю качественный скриншот... Подожди 10–20 секунд")
     
     try:
-        # Параметры скриншота
-params = {
-    "access_key": SCREENSHOTONE_KEY,
-    "url": "https://liqwall.com/ru/liquidation-map/xau",
-    "viewport_width": 1400,
-    "viewport_height": 1200,
-    "format": "jpg",
-    "block_cookie_banners": "true",
-    "block_chats": "true",
-    "delay": 5,                 # ждём дольше
-    "full_page": "true",        # делаем полный скриншот страницы
-}
+        params = {
+            "access_key": SCREENSHOTONE_KEY,
+            "url": "https://liqwall.com/ru/liquidation-map/xau",
+            "viewport_width": 1400,
+            "viewport_height": 1200,
+            "format": "jpg",
+            "block_cookie_banners": "true",
+            "block_chats": "true",
+            "delay": 5,
+            "full_page": "true",
+        }
         
-        response = requests.get("https://api.screenshotone.com/take", params=params, timeout=40)
+        response = requests.get("https://api.screenshotone.com/take", params=params, timeout=45)
         response.raise_for_status()
         
         await update.message.reply_photo(
