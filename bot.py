@@ -6,7 +6,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
-SCREENSHOT_URL = "https://image.thum.io/get/width/1300/crop/800/noanimate/https://liqwall.com/ru/liquidation-map/xau"
+SCREENSHOT_URL = "https://image.thum.io/get/width/1400/crop/1600/noanimate/https://liqwall.com/ru/liquidation-map/xau"
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
